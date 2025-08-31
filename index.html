@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="system">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Методичка по озвучке ElevenLabs — паузы, ударения, интонация</title>
+  <meta name="description" content="Практическая методичка по управлению паузами, ударениями и интонацией в ElevenLabs. Готовые примеры и шаблоны для ежедневной работы." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta property="og:title" content="Методичка по озвучке ElevenLabs" />
+  <meta property="og:description" content="Паузы, ударения, интонация. Примеры, таблицы, шаблоны. Готовая страница для публикации." />
+  <meta property="og:type" content="article" />
+  <style>
+    :root {
+      --bg: #0b0c0f;          /* dark background */
+      --panel: #111318;       /* card background */
+      --text: #e7ecf3;        /* primary text */
+      --muted: #a6b0c2;       /* secondary text */
+      --brand: #0ea5e9;       /* accent */
+      --brand-2: #22d3ee;     /* accent 2 */
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --code-bg: #0a0f16;
+      --border: rgba(255,255,255,.08);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #fbfdff; --panel: #ffffff; --text: #0b1220; --muted: #465062; --code-bg: #f5f7fb; --border: rgba(2,6,23,.08); }
+    }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 10% -10%, rgba(34,211,238,.08), transparent),
+                  radial-gradient(1200px 800px at 110% 10%, rgba(14,165,233,.12), transparent),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .wrapper { display: grid; grid-template-columns: 260px 1fr; gap: 24px; max-width: 1200px; margin: 0 auto; padding: 24px; }
+    header.hero { grid-column: 1 / -1; background: linear-gradient(180deg, rgba(14,165,233,.15), transparent), var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 28px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    header .title { font-size: clamp(24px, 3.2vw, 38px); font-weight: 800; letter-spacing: .3px; margin: 0; }
+    header .subtitle { margin: 8px 0 18px; color: var(--muted); font-size: 15px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { appearance: none; border: 1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,.04), transparent); color: var(--text); padding: 10px 14px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: transform .06s ease, border-color .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.2); }
+    .btn.primary { background: linear-gradient(180deg, rgba(34,211,238,.15), rgba(14,165,233,.1)); border-color: rgba(14,165,233,.35); }
+
+    nav.toc { position: sticky; top: 16px; align-self: start; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); height: fit-content; }
+    nav.toc h3 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+    nav.toc a { display: block; padding: 8px 10px; margin: 4px 0; border-radius: 10px; color: var(--text); text-decoration: none; border: 1px solid transparent; font-size: 14px; }
+    nav.toc a:hover { background: rgba(14,165,233,.08); border-color: rgba(14,165,233,.25); }
+
+    main { display: grid; gap: 18px; }
+    section.card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); }
+    section.card h2 { margin: 0 0 10px; font-size: clamp(18px, 2.4vw, 24px); }
+    section.card h3 { margin: 18px 0 8px; font-size: 17px; }
+    p, li { font-size: 15px; }
+
+    .note { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 12px 14px; border: 1px dashed rgba(14,165,233,.45); background: linear-gradient(180deg, rgba(14,165,233,.09), transparent); border-radius: 12px; }
+    .note b { color: var(--brand-2); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .callout { border: 1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,.03), transparent); padding: 14px; border-radius: 14px; }
+
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 14px; border: 1px solid var(--border); }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px dashed var(--border); font-size: 14px; }
+    th { background: linear-gradient(180deg, rgba(255,255,255,.04), transparent); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+
+    pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    pre { background: linear-gradient(180deg, rgba(14,165,233,.06), rgba(34,211,238,.04)), var(--code-bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; position: relative; overflow-x: auto; }
+    pre .copy { position: absolute; top: 8px; right: 8px; font-size: 12px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,.06); cursor: pointer; }
+    pre .copy:active { transform: translateY(1px); }
+    code.kbd { padding: 2px 6px; border: 1px solid var(--border); border-radius: 8px; background: rgba(14,165,233,.08); font-size: 12px; }
+
+    .bad { color: var(--danger); font-weight: 700; }
+    .good { color: var(--ok); font-weight: 700; }
+
+    footer { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 12px; align-items: center; color: var(--muted); font-size: 13px; padding: 10px 2px 30px; }
+    .top-link { position: fixed; right: 20px; bottom: 20px; background: var(--panel); border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+
+    @media (max-width: 900px) { .wrapper { grid-template-columns: 1fr; } nav.toc { position: relative; top: 0; order: 2; } }
+    @media print {
+      body { background: white; }
+      header.hero, .top-link { display: none; }
+      nav.toc { border: none; box-shadow: none; }
+      section.card { break-inside: avoid; }
+    }
+  </style>
+  
+  <!-- SEO: indexability -->
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="keywords" content="ElevenLabs, Eleven Labs, озвучка, синтез речи, TTS, SSML, паузы, ударения, интонация, гайд, методичка, русская инструкция, разметка текста, break, как сделать паузу, управление голосом" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="Методичка по озвучке ElevenLabs" />
+  <meta property="og:url" content="" id="og-url" />
+  <meta property="og:image" content="/og-elevenlabs-guide.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2025-08-31T00:00:00+02:00" />
+  <meta property="article:modified_time" content="2025-08-31T00:00:00+02:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Методичка по озвучке ElevenLabs — паузы, ударения, интонация" />
+  <meta name="twitter:description" content="Практическая методичка по управлению паузами, ударениями и интонацией в ElevenLabs. Готовые примеры и шаблоны для ежедневной работы." />
+  <meta name="twitter:image" content="/og-elevenlabs-guide.png" />
+
+  <!-- Canonical & hreflang (заполняем текущим URL) -->
+  <link rel="canonical" href="" id="canonical" />
+  <link rel="alternate" hreflang="ru" href="" id="hreflang-ru" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
+
+  <!-- Structured data: HowTo -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Методичка по озвучке ElevenLabs",
+    "description": "Практическая методичка по управлению паузами, ударениями и интонацией в ElevenLabs. Готовые примеры и шаблоны для ежедневной работы.",
+    "inLanguage": "ru-RU",
+    "image": "/og-elevenlabs-guide.png",
+    "datePublished": "2025-08-31",
+    "dateModified": "2025-08-31",
+    "step": [
+      {"@type": "HowToStep", "name": "Разбейте текст", "text": "Разбейте текст на короткие фразы и строки — это улучшает ритм."},
+      {"@type": "HowToStep", "name": "Добавьте паузы", "text": "Для точности используйте <break time=\"0.5s\"/>, для естественности — многоточия, тире и переносы строк."},
+      {"@type": "HowToStep", "name": "Акцентируйте важное", "text": "КАПС, кавычки, восклицания; при необходимости — эмодзи."}
+    ]
+  }
+  </script>
+
+  <!-- Structured data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Поддерживает ли ElevenLabs полный SSML?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно — нет. На практике часто работает только <break/>. Остальные теги вроде <prosody> и <emphasis> игнорируются; используйте пунктуацию и разметку текста."}},
+      {"@type": "Question", "name": "Какая длительность паузы \"по ощущениям\"?", "acceptedAnswer": {"@type": "Answer", "text": "0.2–0.3s — лёгкая заминка; 0.5–0.8s — выраженная пауза; 1.0–1.5s — драматическая остановка."}},
+      {"@type": "Question", "name": "Можно ли поставить ударение на конкретном слове?", "acceptedAnswer": {"@type": "Answer", "text": "Гарантий нет, но помогают КАПС, кавычки, тире перед словом и разрыв строки вокруг слова."}}
+    ]
+  }
+  </script>
+
+
+  
+  <!-- Site verification (заполните значениями из кабинетов) -->
+  <meta name="google-site-verification" content="REPLACE_WITH_GOOGLE_TOKEN" />
+  <meta name="yandex-verification" content="REPLACE_WITH_YANDEX_TOKEN" />
+
+  <!-- Preconnect для аналитики -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+
+  <!-- Google Analytics 4 (замените ID) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);} gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX', { anonymize_ip: true });
+  </script>
+
+  <!-- Yandex.Metrika (замените ID) -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){ m[i]=m[i]||function(){ (m[i].a=m[i].a||[]).push(arguments) };
+    m[i].l=1*new Date(); for (var j=0;j<document.scripts.length;j++) { if (document.scripts[j].src === r) { return; } }
+    k=e.createElement(t), a=e.getElementsByTagName(t)[0], k.async=1, k.src=r, a.parentNode.insertBefore(k,a) })
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(00000000, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true, defer:true });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/00000000" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+</head>
+<body>
+  <a id="top"></a>
+  <div class="wrapper">
+    <header class="hero" role="banner">
+      <h1 class="title">Методичка по озвучке ElevenLabs</h1>
+      <p class="subtitle">Паузы, ударения и интонация на практике. Готовые приёмы + шаблоны текста.</p>
+      <div class="actions">
+        <button class="btn primary" id="copyAll">Скопировать всю страницу как Markdown</button>
+        <button class="btn" id="printBtn" title="Печать / PDF">Печать / PDF</button>
+        <button class="btn" id="themeToggle" aria-pressed="false" title="Тема">🌓 Тема</button>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="Содержание">
+      <h3>Содержание</h3>
+      <a href="#intro">Введение</a>
+      <a href="#quickstart">Быстрый старт</a>
+      <a href="#pauses">Паузы</a>
+      <a href="#accents">Ударения и акценты</a>
+      <a href="#intonation">Интонация</a>
+      <a href="#combine">Комбинирование</a>
+      <a href="#templates">Шаблоны</a>
+      <a href="#settings">Подстройка голоса</a>
+      <a href="#troubleshoot">Troubleshooting</a>
+      <a href="#checklist">Чек‑лист</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <main>
+      <section id="intro" class="card" aria-labelledby="intro-h">
+        <h2 id="intro-h">Введение</h2>
+        <div class="note">
+          <div>ℹ️</div>
+          <div>
+            <b>Важно:</b> ElevenLabs обычно не поддерживает полный SSML. На практике чаще всего работает разметка пауз через
+            <code>&lt;break time="0.5s"/&gt;</code>, а также управление речью с помощью пунктуации, регистра и разбиения текста на строки. Другие SSML‑теги чаще игнорируются.
+          </div>
+        </div>
+        <p>Эта страница — прикладная шпаргалка для ежедневной работы: короткие правила, примеры и шаблоны. Копируйте блоки в редактор ElevenLabs и слушайте разницу.</p>
+      </section>
+
+      <section id="quickstart" class="card" aria-labelledby="quickstart-h">
+        <h2 id="quickstart-h">Быстрый старт (3 шага)</h2>
+        <ol>
+          <li><b>Разбейте</b> текст на короткие фразы и строки — это уже улучшает ритм.</li>
+          <li><b>Добавьте паузы</b>: где нужна точность — <code>&lt;break time="0.5s"/&gt;</code>; где нужна естественность — многоточия, тире, переводы строк.</li>
+          <li><b>Акцентируйте</b> важные слова КАПСОМ, кавычками и восклицаниями. Эмодзи иногда усиливают настроение.</li>
+        </ol>
+      </section>
+
+      <section id="pauses" class="card" aria-labelledby="pauses-h">
+        <h2 id="pauses-h">Паузы</h2>
+        <div class="grid">
+          <div class="callout">
+            <h3>Точные паузы</h3>
+            <p>Управляйте длительностью явно:</p>
+            <pre data-copy><button class="copy" aria-label="Скопировать">Копировать</button><code>Привет! &lt;break time="0.8s"/&gt; Как у тебя дела?</code></pre>
+            <p><small>Совет: можно ставить несколько <code>&lt;break/&gt;</code> подряд для длинной паузы.</small></p>
+          </div>
+          <div class="callout">
+            <h3>Естественные паузы</h3>
+            <table>
+              <thead><tr><th>Приём</th><th>Как писать</th><th>Эффект</th></tr></thead>
+              <tbody>
+                <tr><td>Многоточие</td><td><code>...</code></td><td>Драматическая остановка</td></tr>
+                <tr><td>Тире</td><td>слово — слово</td><td>Короткая пауза</td></tr>
+                <tr><td>Новая строка</td><td><code>\n</code></td><td>Пауза между фразами</td></tr>
+                <tr><td>Двойной перенос</td><td><code>\n\n</code></td><td>Длинная пауза как абзац</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <h3>Примеры</h3>
+        <pre data-copy><button class="copy">Копировать</button><code>Слушай... я хочу кое-что предложить.
+Подумай — это правда важно.
+Готов? &lt;break time="0.6s"/&gt; Поехали!</code></pre>
+      </section>
+
+      <section id="accents" class="card" aria-labelledby="accents-h">
+        <h2 id="accents-h">Ударения и акценты</h2>
+        <table>
+          <thead><tr><th>Приём</th><th>Пример</th><th>Зачем</th></tr></thead>
+          <tbody>
+            <tr><td>КАПС</td><td><code>Это БЫЛО важно</code></td><td>Выделяет слово/силу</td></tr>
+            <tr><td>Кавычки</td><td><code>Он сказал: "срочно"</code></td><td>Лёгкий акцент</td></tr>
+            <tr><td>Восклицание</td><td><code>Ого!</code></td><td>Эмоция</td></tr>
+            <tr><td>Вопрос</td><td><code>Правда?</code></td><td>Подъём тона</td></tr>
+            <tr><td>?!</td><td><code>Ты серьёзно?!</code></td><td>Удивление/возмущение</td></tr>
+          </tbody>
+        </table>
+        <h3>Примеры</h3>
+        <pre data-copy><button class="copy">Копировать</button><code>Это БЫЛО невероятно!
+"Срочно" — значит сегодня.
+Ты серьёзно?!</code></pre>
+      </section>
+
+      <section id="intonation" class="card" aria-labelledby="intonation-h">
+        <h2 id="intonation-h">Интонация и ритм</h2>
+        <div class="grid">
+          <div class="callout">
+            <h3>Короткие фразы</h3>
+            <p>Ритмичность и уверенность:</p>
+            <pre data-copy><button class="copy">Копировать</button><code>Послушай.
+У меня есть идея.
+Очень крутая.</code></pre>
+          </div>
+          <div class="callout">
+            <h3>Подвисание</h3>
+            <p>Нерешительность/размышление:</p>
+            <pre data-copy><button class="copy">Копировать</button><code>Ну... я не уверен.</code></pre>
+          </div>
+          <div class="callout">
+            <h3>Эмоции и эмодзи</h3>
+            <p>В некоторых голосах эмодзи добавляют настроение:</p>
+            <pre data-copy><button class="copy">Копировать</button><code>Ого! 😱 Это правда?!
+Ну ладно 😏</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="combine" class="card" aria-labelledby="combine-h">
+        <h2 id="combine-h">Комбинирование приёмов</h2>
+        <p>Смешивайте паузы, акценты и ритм для живой подачи.</p>
+        <pre data-copy><button class="copy">Копировать</button><code>Слушай... &lt;break time="0.7s"/&gt;
+Это БЫЛО слишком громко! 😳
+Ты серьёзно?!</code></pre>
+        <pre data-copy><button class="copy">Копировать</button><code>Итак. План такой:
+Первое — начинаем сегодня.
+Второе — делаем просто.
+Третье — доводим до конца. &lt;break time="0.5s"/&gt;
+Поехали!</code></pre>
+      </section>
+
+      <section id="templates" class="card" aria-labelledby="templates-h">
+        <h2 id="templates-h">Шаблоны под задачи</h2>
+        <div class="grid">
+          <div class="callout">
+            <h3>Реклама / промо</h3>
+            <pre data-copy><button class="copy">Копировать</button><code>Стоп — внимание! &lt;break time="0.4s"/&gt;
+Только сегодня... скидки ДО 50%!
+Заходи на сайт — прямо сейчас.</code></pre>
+          </div>
+          <div class="callout">
+            <h3>Рассказчик / история</h3>
+            <pre data-copy><button class="copy">Копировать</button><code>Ночь была тихой... 
+И лишь ветер — напоминал о дороге.
+Я сделал шаг — и всё началось.</code></pre>
+          </div>
+          <div class="callout">
+            <h3>Инструктаж / туториал</h3>
+            <pre data-copy><button class="copy">Копировать</button><code>Откройте меню. &lt;break time="0.3s"/&gt;
+Выберите "Настройки". &lt;break time="0.3s"/&gt;
+Нажмите "Сохранить".</code></pre>
+          </div>
+          <div class="callout">
+            <h3>Интервью / диалог</h3>
+            <pre data-copy><button class="copy">Копировать</button><code>— Как вы к этому пришли?
+— Долго думал... и решился. &lt;break time="0.4s"/&gt;
+— И что дальше?</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings" class="card" aria-labelledby="settings-h">
+        <h2 id="settings-h">Подстройка голоса в ElevenLabs</h2>
+        <p class="note"><b>Подсказка:</b> точные названия и наличие настроек зависят от текущей версии UI ElevenLabs. Суть неизменна: балансируйте стабильность и выразительность.</p>
+        <div class="grid">
+          <div class="callout">
+            <h3>Stability</h3>
+            <p>Выше — ровнее и спокойнее. Ниже — больше вариативности и «жизни».</p>
+          </div>
+          <div class="callout">
+            <h3>Clarity / Similarity</h3>
+            <p>Чётче дикция и сходство с исходным голосом. Слишком высоко — иногда звучит «синтетично».</p>
+          </div>
+          <div class="callout">
+            <h3>Style Exaggeration</h3>
+            <p>Усиление эмоции/стиля. Полезно для рекламы и художественной подачи. Не переборщите.</p>
+          </div>
+          <div class="callout">
+            <h3>Разбиение на фрагменты</h3>
+            <p>Длинные тексты лучше подавать порциями — так меньше артефактов и выше контроль ритма.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="troubleshoot" class="card" aria-labelledby="tr-h">
+        <h2 id="tr-h">Troubleshooting</h2>
+        <ul>
+          <li><b>Смещённые ударения/удар в «не то» слово.</b> Подсветите нужное КАПСОМ или возьмите в «кавычки»; добавьте тире перед словом.</li>
+          <li><b>Слишком быстро.</b> Разбейте предложения на строки; добавьте <code>&lt;break time="0.3–0.6s"/&gt;</code>.</li>
+          <li><b>Слишком «ровно».</b> Уменьшите Stability, добавьте многоточия и разные длины фраз.</li>
+          <li><b>Числа и сокращения.</b> Пишите словами: <span class="bad">100%</span> → <span class="good">сто процентов</span>; <span class="bad">т.к.</span> → <span class="good">потому что</span>.</li>
+          <li><b>Иностранные имена/бренды.</b> Подберите фонетическую запись, как слышится на русском, или используйте родной язык.</li>
+        </ul>
+      </section>
+
+      <section id="checklist" class="card" aria-labelledby="checklist-h">
+        <h2 id="checklist-h">Чек‑лист перед рендером</h2>
+        <ol>
+          <li>Текст разбит на короткие строки и абзацы.</li>
+          <li>Ключевые слова отмечены КАПСОМ/кавычками.</li>
+          <li>Паузы расставлены: естественные и <code>&lt;break/&gt;</code> там, где нужно.</li>
+          <li>Нет перегруза эмодзи и восклицаний.</li>
+          <li>Числа и сокращения отредактированы для правильного чтения.</li>
+        </ol>
+      </section>
+
+      <section id="faq" class="card" aria-labelledby="faq-h">
+        <h2 id="faq-h">FAQ</h2>
+        <details open>
+          <summary>Поддерживает ли ElevenLabs полный SSML?</summary>
+          <p>Обычно — нет. На практике часто работает только <code>&lt;break/&gt;</code>. Остальные SSML‑теги, вроде <code>&lt;prosody&gt;</code> или <code>&lt;emphasis&gt;</code>, как правило, игнорируются. Рекомендуем опираться на пунктуацию и разметку текста.</p>
+        </details>
+        <details>
+          <summary>Какая длительность паузы «по ощущениям»?</summary>
+          <p>0.2–0.3s — лёгкая заминка; 0.5–0.8s — выраженная пауза; 1.0–1.5s — драматическая остановка. Точное восприятие зависит от темпа конкретного голоса.</p>
+        </details>
+        <details>
+          <summary>Можно ли «заставить» ударение на конкретном слове?</summary>
+          <p>Гарантий нет, но помогают КАПС, кавычки, тире перед словом, а также разрыв строки вокруг слова.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> • Методичка для ElevenLabs • Обновлено: 31 августа 2025</div>
+      <div><a href="#top" class="top-link">Наверх ↑</a></div>
+    </footer>
+  </div>
+
+  <script>
+    // Theme toggle with persistence
+    (function(){
+      const btn = document.getElementById('themeToggle');
+      const root = document.documentElement;
+      const key = 'guide-theme';
+      function setTheme(mode){
+        if(mode === 'dark'){ document.documentElement.style.setProperty('color-scheme','dark'); }
+        if(mode === 'light'){ document.documentElement.style.setProperty('color-scheme','light'); }
+        localStorage.setItem(key, mode);
+        document.body.dataset.theme = mode;
+      }
+      const saved = localStorage.getItem(key);
+      if(saved){ setTheme(saved); }
+      btn?.addEventListener('click', () => {
+        const now = localStorage.getItem(key) === 'dark' ? 'light' : 'dark';
+        setTheme(now);
+        btn.setAttribute('aria-pressed', now === 'dark');
+      });
+    })();
+
+    // Add copy buttons behavior for every <pre data-copy>
+    (function(){
+      const blocks = document.querySelectorAll('pre[data-copy]');
+      blocks.forEach(pre => {
+        const btn = pre.querySelector('.copy');
+        const code = pre.querySelector('code');
+        btn?.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(code.innerText);
+            const old = btn.textContent; btn.textContent = 'Скопировано';
+            btn.disabled = true; setTimeout(()=>{ btn.textContent = old; btn.disabled = false; }, 1200);
+          } catch(e) { alert('Не удалось скопировать'); }
+        })
+      });
+    })();
+
+    // Copy as Markdown (rough, best-effort)
+    (function(){
+      function toMarkdown(){
+        const out = [];
+        out.push('# Методичка по озвучке ElevenLabs');
+        document.querySelectorAll('main > section').forEach(sec => {
+          const title = sec.querySelector('h2')?.textContent || '';
+          if(title) out.push('\n## ' + title);
+          sec.querySelectorAll('p, li').forEach(el => { out.push(el.textContent); });
+          sec.querySelectorAll('pre code').forEach(code => {
+            out.push('\n```\n' + code.innerText + '\n```');
+          });
+          sec.querySelectorAll('table').forEach(tbl => {
+            const rows = Array.from(tbl.rows).map(r => Array.from(r.cells).map(c => c.innerText));
+            if(rows.length){
+              const header = rows[0];
+              out.push('\n|' + header.join('|') + '|');
+              out.push('|' + header.map(()=>'-').join('|') + '|');
+              rows.slice(1).forEach(r => out.push('|' + r.join('|') + '|'));
+            }
+          });
+        });
+        return out.join('\n');
+      }
+      document.getElementById('copyAll')?.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(toMarkdown()); alert('Страница скопирована как Markdown'); }
+        catch(e){ alert('Не удалось скопировать Markdown'); }
+      });
+    })();
+
+    // Print helper
+    document.getElementById('printBtn')?.addEventListener('click', () => { window.print(); });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  
+  <script>
+    // --- SEO helpers: подставляем текущий URL в canonical/og/hreflang ---
+    (function(){
+      var href = (location && location.href) ? location.href.split('#')[0] : '';
+      var canonical = document.getElementById('canonical');
+      var hreflangRu = document.getElementById('hreflang-ru');
+      var ogUrl = document.getElementById('og-url');
+      if(canonical && !canonical.getAttribute('href')) canonical.setAttribute('href', href);
+      if(hreflangRu && !hreflangRu.getAttribute('href')) hreflangRu.setAttribute('href', href);
+      if(ogUrl && !ogUrl.getAttribute('content')) ogUrl.setAttribute('content', href);
+    })();
+  </script>
+
+</body>
+</html>
